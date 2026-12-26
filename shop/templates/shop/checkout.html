@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Delivery details</h1>
+<p>Items: ₹{{ subtotal }}<br>Shipping: ₹{{ shipping }}<br><strong>Total: ₹{{ total }}</strong></p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Continue to payment</button></form>
+{% endblock %}

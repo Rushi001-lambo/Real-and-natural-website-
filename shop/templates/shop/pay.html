@@ -1,0 +1,21 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Pay ₹{{ order.total }}</h1>
+<button id="pay">Pay with Razorpay</button>
+<form id="done" method="post" action="{% url 'verify' %}">{% csrf_token %}
+  <input type="hidden" name="razorpay_order_id">
+  <input type="hidden" name="razorpay_payment_id">
+  <input type="hidden" name="razorpay_signature">
+</form>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById("pay").onclick = () => new Razorpay({
+  key: "{{ key|escapejs }}", amount: {{ amount }}, currency: "INR",
+  name: "Real & Natural", order_id: "{{ order.razorpay_order_id|escapejs }}",
+  handler: r => {
+    const f = document.getElementById("done");
+    for (const k in r) if (f.elements[k]) f.elements[k].value = r[k];
+    f.submit();
+  }
+}).open();
+</script>
+{% endblock %}

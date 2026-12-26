@@ -1,0 +1,31 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Taste the Purity,<br>Feel the Health</h1>
+  <form><input name="q" value="{{ q }}" aria-label="Search products" placeholder="Search kishmish, almond, cashew"> <button>Search</button></form>
+</section>
+<nav class="cats">
+  <a href="{% url 'home' %}" {% if not request.GET.category %}class="on"{% endif %}>All</a>
+  {% for c in categories %}
+    <a href="?category={{ c.slug }}" {% if request.GET.category == c.slug %}class="on"{% endif %}>{{ c.name }}</a>
+  {% endfor %}
+</nav>
+<div class="grid">
+{% for p in products %}
+  <article class="item">
+    <div class="photo">
+      {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">
+      {% elif p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% endif %}
+    </div>
+    <h2>{{ p.name }}</h2>
+    <span>{{ p.weight }}</span>
+    <div class="row">
+      <span class="price">₹{{ p.price }}</span>
+      {% if p.stock %}
+        <form method="post" action="{% url 'cart_set' p.pk %}">{% csrf_token %}<button>Add to cart</button></form>
+      {% else %}<span>Out of stock</span>{% endif %}
+    </div>
+  </article>
+{% empty %}<p>No products found. Try another search.</p>{% endfor %}
+</div>
+{% endblock %}

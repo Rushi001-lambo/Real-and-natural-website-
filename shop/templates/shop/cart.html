@@ -1,0 +1,11 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>Your cart</h1>
+{% for p, qty, sub in lines %}
+  <form method="post" action="{% url 'cart_set' p.pk %}">{% csrf_token %}
+    <p>{{ p }}: ₹{{ sub }}
+    <input type="number" name="quantity" value="{{ qty }}" min="0" max="{{ p.stock }}">
+    <button>Update</button> (0 removes it)</p>
+  </form>
+{% empty %}<p>Your cart is empty. <a href="{% url 'home' %}">Browse products</a></p>{% endfor %}
+{% if lines %}<h2>Total: ₹{{ total }}</h2><a href="{% url 'checkout' %}">Proceed to checkout</a>{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "shop/base.html" %}{% block content %}
+<h1>My orders</h1>
+{% for o in orders %}<p>Order {{ o.pk }}, {{ o.created|date:"d M Y" }}, ₹{{ o.total }}, {{ o.paid|yesno:"Paid,Payment pending" }}</p>
+{% empty %}<p>No orders yet.</p>{% endfor %}
+{% endblock %}

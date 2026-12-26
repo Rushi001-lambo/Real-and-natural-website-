@@ -1,0 +1,7 @@
+Django>=5.2,<5.3
+razorpay
+setuptools<81
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]

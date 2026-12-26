@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Real &amp; Natural | Premium dry fruits{% endblock %}</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌰</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1f4d3a;--saffron:#f2a71b;--ink:#24160f;--paper:#fbfcf7;--pista:#e3eccb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Mukta,Verdana,sans-serif}
+h1,h2,.brand{font-family:Fraunces,Georgia,serif;line-height:1.2}
+a{color:var(--leaf)}
+header{position:sticky;top:0;z-index:1;background:var(--leaf);display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;padding:.75rem max(1rem,calc((100% - 1100px)/2))}
+header a,header button{color:#fff;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+header .brand{font-size:1.6rem;margin-right:auto}
+main{max-width:1100px;margin:auto;padding:1.5rem 1rem 3rem;min-height:70vh}
+.hero{background:var(--pista);padding:3rem 1.5rem;border-radius:999px 999px 16px 16px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:0 0 1rem}
+.hero input{width:min(360px,100%)}
+input,textarea{font:inherit;padding:.55rem .9rem;border:1px solid #9aab8c;border-radius:8px;max-width:100%;background:#fff}
+main button{font:600 1rem Mukta,sans-serif;background:var(--saffron);color:var(--ink);border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer}
+main button:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.cats{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.5rem 0}
+.cats a{border:1px solid var(--leaf);border-radius:99px;padding:.25rem 1.1rem;text-decoration:none}
+.cats a.on{background:var(--leaf);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2rem 1.25rem}
+.item{display:flex;flex-direction:column}
+.photo{aspect-ratio:4/5;background:var(--pista);border-radius:999px 999px 12px 12px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.item h2{margin:.75rem 0 0;font-size:1.35rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.price{font-size:1.25rem;font-weight:600}
+[role=alert]{background:var(--pista);padding:.75rem 1rem;border-left:4px solid var(--leaf)}
+footer{background:var(--ink);color:#fff;text-align:center;padding:1.5rem}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'home' %}">Real &amp; Natural</a>
+  <a href="{% url 'cart' %}">Cart</a>
+  {% if user.is_authenticated %}
+    <a href="{% url 'orders' %}">My orders</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+  {% else %}
+    <a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>
+  {% endif %}
+</header>
+<main>
+  {% for m in messages %}<p role="alert">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <p>Real &amp; Natural. Taste the Purity, Feel the Health.</p>
+  <p><a href="{% url 'privacy' %}">Privacy</a> | <a href="{% url 'refund' %}">Refunds</a> |
+  <a href="{% url 'shipping' %}">Shipping</a> | <a href="{% url 'contact' %}">Contact</a></p>
+</footer>
+</body>
+</html>
