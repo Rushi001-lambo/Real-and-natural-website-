@@ -10,7 +10,11 @@ ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = not DEBUG
 
 INSTALLED_APPS = [f"django.contrib.{a}" for a in
-    ("admin", "auth", "contenttypes", "sessions", "messages", "staticfiles")] + ["shop"]
+    ("admin", "auth", "contenttypes", "sessions", "messages", "staticfiles")] + [
+        "cloudinary_storage",
+        "cloudinary",
+        "shop",
+    ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -42,12 +46,18 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
+if os.getenv("CLOUDINARY_URL"):
+    STORAGES["default"] = {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    }
+elif not DEBUG:
+    raise ValueError("CLOUDINARY_URL must be set when DEBUG=0.")
 LOGIN_REDIRECT_URL = LOGOUT_REDIRECT_URL = "home"
 RAZORPAY_KEY_ID = os.getenv("RAZORPAY_KEY_ID", "")
 RAZORPAY_KEY_SECRET = os.getenv("RAZORPAY_KEY_SECRET", "")
 RAZORPAY_WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
-MEDIA_URL = "media/"
+MEDIA_URL = "/media/"
 MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", BASE_DIR / "media"))
 SHIPPING_FEE = 60
 FREE_SHIPPING_ABOVE = 999
